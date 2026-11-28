@@ -1,0 +1,1715 @@
+{
+  "entities": {
+    "Post": {
+      "title": "Post",
+      "description": "A campus forum discussion, question, official announcement, transport update, event, marketplace listing, or academic resource post.",
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": ["campus"],
+          "minLength": 6,
+          "maxLength": 6,
+          "description": "Campus-wide visibility marker enforced by Firestore list queries."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["general", "transit", "anonymous", "events", "marketplace", "academics"],
+          "description": "Forum board category."
+        },
+        "postType": {
+          "type": "string",
+          "enum": ["text", "question", "announcement", "experience"],
+          "description": "Structured post type (question supports accepted answer; announcement is official)."
+        },
+        "isPinned": {
+          "type": "boolean",
+          "description": "Whether an official announcement or guide is pinned."
+        },
+        "acceptedCommentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID of the comment marked as accepted solution on a question post."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Post headline."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000,
+          "description": "Post body prose or study notes."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated author UID for ownership enforcement."
+        },
+        "authorLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Public display name or generated anonymous alias."
+        },
+        "authorAvatarId": {
+          "type": "string",
+          "enum": [
+            "owl",
+            "fox",
+            "cat",
+            "dog",
+            "panda",
+            "rabbit",
+            "bear",
+            "koala",
+            "deer",
+            "penguin",
+            "frog",
+            "whale"
+          ],
+          "description": "Minimalist animal avatar identifier chosen by the author."
+        },
+        "isAnonymous": {
+          "type": "boolean",
+          "description": "Whether the author's identity is masked behind an anonymous alias."
+        },
+        "voteScore": {
+          "type": "integer",
+          "description": "Net upvote score synchronized atomically with post votes."
+        },
+        "commentCount": {
+          "type": "integer",
+          "description": "Count of comments synchronized atomically on comment creation."
+        },
+        "offerCount": {
+          "type": "integer",
+          "description": "Count of marketplace offers synchronized atomically on offer creation."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "reserved", "resolved", "sold", "archived"],
+          "description": "Lifecycle status of the thread or marketplace item."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional image URL for marketplace items or campus sightings."
+        },
+        "busRoute": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Campus shuttle route name for transit updates."
+        },
+        "busStatus": {
+          "type": "string",
+          "enum": ["on_time", "delayed", "crowded", "cancelled"],
+          "description": "Live bus condition reported by rider."
+        },
+        "busStop": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Stop name where the transit observation occurred."
+        },
+        "price": {
+          "type": "number",
+          "description": "Asking price in INR for marketplace listings (0 = Free giveaway)."
+        },
+        "originalPrice": {
+          "type": "number",
+          "description": "Optional original price for % off comparison."
+        },
+        "negotiable": {
+          "type": "boolean",
+          "description": "Whether buyers may submit price offers."
+        },
+        "itemCondition": {
+          "type": "string",
+          "enum": ["new", "like_new", "good", "fair"],
+          "description": "Physical condition for marketplace items."
+        },
+        "pickupLocation": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Curated safe campus handoff location."
+        },
+        "reservedOfferId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Accepted marketplace offer ID locking the listing during handoff."
+        },
+        "reservedBuyerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Buyer UID for the active reserved handoff."
+        },
+        "courseCode": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Course identifier such as CS 201 or MATH 142."
+        },
+        "materialType": {
+          "type": "string",
+          "enum": ["notes", "exam_guide", "lab_sheet", "slides", "textbook_link"],
+          "description": "Type of shared academic material."
+        },
+        "resourceUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional external study guide or repository link."
+        },
+        "community": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 36,
+          "pattern": "^r/[a-zA-Z0-9_\\-]+$",
+          "description": "Reddit-style community topic slug such as r/transport or r/hostel-life."
+        },
+        "attachmentCount": {
+          "type": "integer",
+          "description": "Number of uploaded photo or file attachments on the post (0 to 5)."
+        },
+        "attachmentSummary": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Short summary label of attached photos and files."
+        },
+        "eventTags": {
+          "type": "array",
+          "description": "Up to 4 campus topic & event tags (e.g. General Discussion, Hackathon, Induction, Workshop, Club Fair, Free Food)."
+        },
+        "eventDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Date and time label for a campus event."
+        },
+        "eventLocation": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Campus venue or building for an event."
+        },
+        "lastCommentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID of latest comment created in atomic batch."
+        },
+        "lastOfferId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID of latest marketplace offer created in atomic batch."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "editedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last content edit within the 2-hour edit window."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "visibility",
+        "category",
+        "title",
+        "body",
+        "authorId",
+        "authorLabel",
+        "isAnonymous",
+        "voteScore",
+        "commentCount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Threaded reply on a campus post.",
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": ["campus"],
+          "minLength": 6,
+          "maxLength": 6
+        },
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "authorAvatarId": {
+          "type": "string",
+          "enum": [
+            "owl",
+            "fox",
+            "cat",
+            "dog",
+            "panda",
+            "rabbit",
+            "bear",
+            "koala",
+            "deer",
+            "penguin",
+            "frog",
+            "whale"
+          ]
+        },
+        "isAnonymous": {
+          "type": "boolean"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "parentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "editedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last comment edit within the 2-hour edit window."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "visibility",
+        "postId",
+        "authorId",
+        "authorLabel",
+        "isAnonymous",
+        "body",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostVote": {
+      "title": "PostVote",
+      "description": "Per-user vote state for a post.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "value": {
+          "type": "integer",
+          "description": "Vote direction: 1, -1, or 0."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "postId", "value", "updatedAt"]
+    },
+    "MarketplaceOffer": {
+      "title": "MarketplaceOffer",
+      "description": "A structured price offer and handoff card on a marketplace listing.",
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": ["campus"],
+          "minLength": 6,
+          "maxLength": 6
+        },
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bidderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bidderLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "isAnonymous": {
+          "type": "boolean"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "counterAmount": {
+          "type": "number"
+        },
+        "counterRound": {
+          "type": "integer"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "preferredSlot": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "selectedSlot": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "buyerConfirmed": {
+          "type": "boolean"
+        },
+        "sellerConfirmed": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "countered", "accepted", "declined", "withdrawn", "completed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "visibility",
+        "postId",
+        "bidderId",
+        "bidderLabel",
+        "isAnonymous",
+        "amount",
+        "note",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomSwap": {
+      "title": "RoomSwap",
+      "description": "Privacy-preserving hostel room swap listing (room number isolated in private subcollection).",
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": ["campus"],
+          "minLength": 6,
+          "maxLength": 6
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "hostelName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "blockWing": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "floor": {
+          "type": "integer"
+        },
+        "roomType": {
+          "type": "string",
+          "enum": ["single", "double", "triple", "dorm"]
+        },
+        "eligibilityScope": {
+          "type": "string",
+          "enum": ["mens_hostel", "womens_hostel", "coed_hostel"]
+        },
+        "amenities": {
+          "type": "array"
+        },
+        "wantedHostels": {
+          "type": "array"
+        },
+        "wantedTypes": {
+          "type": "array"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "conditions": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "in_negotiation", "awaiting_hostel", "completed", "withdrawn"]
+        },
+        "matchedWithUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "activeProposalId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "visibility",
+        "ownerId",
+        "ownerLabel",
+        "hostelName",
+        "blockWing",
+        "floor",
+        "roomType",
+        "eligibilityScope",
+        "amenities",
+        "wantedHostels",
+        "wantedTypes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomPrivateDetail": {
+      "title": "RoomPrivateDetail",
+      "description": "Private hostel room number isolated from public feeds until swap confirmation.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "revealedToUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "roomNumber", "updatedAt"]
+    },
+    "SwapProposal": {
+      "title": "SwapProposal",
+      "description": "Two-step room swap proposal between two active swap listings.",
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": ["campus"],
+          "minLength": 6,
+          "maxLength": 6
+        },
+        "proposerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "proposerLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "proposerSwapId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetOwnerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetOwnerLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "targetSwapId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "proposerSummary": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "targetSummary": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "qaAnswer": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "sent",
+            "accepted_by_owner",
+            "confirmed",
+            "awaiting_hostel",
+            "completed",
+            "rejected",
+            "withdrawn",
+            "cancelled"
+          ]
+        },
+        "hostelDecisionNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "visibility",
+        "proposerId",
+        "proposerLabel",
+        "proposerSwapId",
+        "targetOwnerId",
+        "targetOwnerLabel",
+        "targetSwapId",
+        "proposerSummary",
+        "targetSummary",
+        "note",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LostFoundItem": {
+      "title": "LostFoundItem",
+      "description": "Campus lost or found item report with verification prompt.",
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": ["campus"],
+          "minLength": 6,
+          "maxLength": 6
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["lost", "found"]
+        },
+        "itemCategory": {
+          "type": "string",
+          "enum": ["id_card", "keys", "electronics", "bottle_bag", "books", "other"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "dateLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "verificationPrompt": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "claimed", "returned"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "visibility",
+        "kind",
+        "itemCategory",
+        "title",
+        "description",
+        "location",
+        "authorId",
+        "authorLabel",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LostFoundClaim": {
+      "title": "LostFoundClaim",
+      "description": "Claim submitted against a lost or found item.",
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": ["campus"],
+          "minLength": 6,
+          "maxLength": 6
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemAuthorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "claimantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "claimantLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "handoffSlot": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected", "returned"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "visibility",
+        "itemId",
+        "itemAuthorId",
+        "claimantId",
+        "claimantLabel",
+        "answer",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification alert routed to a specific student.",
+      "type": "object",
+      "properties": {
+        "recipientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["action_needed", "transaction", "community", "safety", "official"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["post", "swap", "lostfound", "verification", "chat"]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "recipientId",
+        "actorId",
+        "category",
+        "title",
+        "body",
+        "targetType",
+        "targetId",
+        "isRead",
+        "createdAt"
+      ]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "Moderation report filed against a post, swap, or lost/found item.",
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": ["campus"],
+          "minLength": 6,
+          "maxLength": 6
+        },
+        "reporterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reporterLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["post", "swap", "lostfound"]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "spam",
+            "harassment",
+            "personal_info",
+            "prohibited_item",
+            "advance_payment_scam",
+            "misinformation",
+            "other"
+          ]
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved", "dismissed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "visibility",
+        "reporterId",
+        "reporterLabel",
+        "targetType",
+        "targetId",
+        "targetTitle",
+        "reason",
+        "details",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VerificationRequest": {
+      "title": "VerificationRequest",
+      "description": "Student T2 verification submission reviewed by college admins.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "rollNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "hostelBuilding": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "idCardUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "rollNumber",
+        "department",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Private saved bookmark stored under the student's user collection.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "community": {
+          "type": "string",
+          "maxLength": 36
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["postId", "title", "category", "createdAt"]
+    },
+    "BusRoute": {
+      "title": "BusRoute",
+      "description": "Live crowdsourced campus shuttle route status.",
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": ["campus"],
+          "minLength": 6,
+          "maxLength": 6
+        },
+        "routeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "routeCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "status": {
+          "type": "string",
+          "enum": ["on_time", "delayed", "crowded", "cancelled"]
+        },
+        "lastStop": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "etaMinutes": {
+          "type": "integer"
+        },
+        "lastReportNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lastReporterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lastReporterLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "visibility",
+        "routeName",
+        "routeCode",
+        "status",
+        "lastStop",
+        "etaMinutes",
+        "lastReportNote",
+        "lastReporterId",
+        "lastReporterLabel",
+        "updatedAt"
+      ]
+    },
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public campus display metadata without PII.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "major": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "gradYear": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "hostelBuilding": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "showHostel": {
+          "type": "boolean"
+        },
+        "showRealName": {
+          "type": "boolean"
+        },
+        "allowMentions": {
+          "type": "string",
+          "enum": ["everyone", "nobody"]
+        },
+        "verificationTier": {
+          "type": "string",
+          "enum": ["T1", "T2", "T3"]
+        },
+        "karma": {
+          "type": "integer"
+        },
+        "trustScore": {
+          "type": "integer"
+        },
+        "completedDeals": {
+          "type": "integer"
+        },
+        "avatarId": {
+          "type": "string",
+          "enum": [
+            "owl",
+            "fox",
+            "cat",
+            "dog",
+            "panda",
+            "rabbit",
+            "bear",
+            "koala",
+            "deer",
+            "penguin",
+            "frog",
+            "whale"
+          ],
+          "description": "Minimalist animal avatar identifier for the user's profile."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["displayName", "major", "gradYear", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private user account PII accessible only to the owning user or admin.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "createdAt", "updatedAt"]
+    },
+    "Attachment": {
+      "title": "Attachment",
+      "description": "Uploaded photo or document file metadata linked to a post.",
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": ["campus"],
+          "minLength": 6,
+          "maxLength": 6
+        },
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "sizeBytes": {
+          "type": "integer"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["image", "file"]
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "visibility",
+        "postId",
+        "authorId",
+        "fileName",
+        "mimeType",
+        "sizeBytes",
+        "kind",
+        "url",
+        "createdAt"
+      ]
+    },
+    "CampusDirectoryEntry": {
+      "title": "CampusDirectoryEntry",
+      "description": "Zero-PII campus member directory record enabling students to discover peers for direct messaging.",
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": ["campus"]
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "major": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "gradYear": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "avatarId": {
+          "type": "string",
+          "enum": ["owl", "fox", "cat", "dog", "panda", "rabbit", "bear", "koala", "deer", "penguin", "frog", "whale"]
+        },
+        "verificationTier": {
+          "type": "string",
+          "enum": ["T1", "T2", "T3"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "visibility",
+        "userId",
+        "displayName",
+        "updatedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Direct messaging thread with consent-gated chat request (pending, accepted, or blocked).",
+      "type": "object",
+      "properties": {
+        "participantIds": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "requesterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "requesterName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "requesterAvatarId": {
+          "type": "string",
+          "enum": ["owl", "fox", "cat", "dog", "panda", "rabbit", "bear", "koala", "deer", "penguin", "frog", "whale"]
+        },
+        "recipientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "recipientAvatarId": {
+          "type": "string",
+          "enum": ["owl", "fox", "cat", "dog", "panda", "rabbit", "bear", "koala", "deer", "penguin", "frog", "whale"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "blocked"]
+        },
+        "blockedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "initialNote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "lastMessageText": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "lastMessageId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "requesterUnreadCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "recipientUnreadCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "participantIds",
+        "requesterId",
+        "requesterName",
+        "recipientId",
+        "recipientName",
+        "status",
+        "initialNote",
+        "lastMessageText",
+        "requesterUnreadCount",
+        "recipientUnreadCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual direct message inside an accepted ChatThread.",
+      "type": "object",
+      "properties": {
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "participantIds": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "chatId",
+        "participantIds",
+        "senderId",
+        "senderName",
+        "body",
+        "createdAt"
+      ]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "Per-user blocklist record preventing chat requests and messages from a blocked peer.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "blockedUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "blockedUserName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "blockedUserId",
+        "blockedUserName",
+        "createdAt"
+      ]
+    },
+    "PlacementQuestion": {
+      "title": "PlacementQuestion",
+      "description": "Branch-specific placement preparation question with prompt, optional hint, and answer guide.",
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": ["campus"],
+          "minLength": 6,
+          "maxLength": 6
+        },
+        "branch": {
+          "type": "string",
+          "enum": [
+            "IIoT",
+            "CSE/IT",
+            "AIML/AIDS",
+            "ECE",
+            "EE",
+            "Mechanical",
+            "Civil",
+            "Robotics and Automation"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 180
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 3000
+        },
+        "answerGuide": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 4000
+        },
+        "hint": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "questionType": {
+          "type": "string",
+          "enum": ["technical", "coding", "system_design", "aptitude", "hr"]
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard"]
+        },
+        "companyTag": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "visibility",
+        "branch",
+        "title",
+        "prompt",
+        "answerGuide",
+        "topic",
+        "questionType",
+        "difficulty",
+        "authorId",
+        "authorLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlacementProgress": {
+      "title": "PlacementProgress",
+      "description": "Per-user practiced and bookmarked tracking state for a placement prep question.",
+      "type": "object",
+      "properties": {
+        "questionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "practiced": {
+          "type": "boolean"
+        },
+        "bookmarked": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["questionId", "practiced", "bookmarked", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Campus forum posts across all boards."
+    },
+    "/posts/{postId}/attachments/{attachmentId}": {
+      "schema": { "$ref": "#/entities/Attachment" },
+      "description": "Uploaded photo and file attachments on a post."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Threaded comments on a campus post."
+    },
+    "/posts/{postId}/votes/{voteUserId}": {
+      "schema": { "$ref": "#/entities/PostVote" },
+      "description": "Authenticated user's vote record for a post."
+    },
+    "/posts/{postId}/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/MarketplaceOffer" },
+      "description": "Structured offers and handoff coordination on marketplace listings."
+    },
+    "/roomSwaps/{swapId}": {
+      "schema": { "$ref": "#/entities/RoomSwap" },
+      "description": "Privacy-preserving hostel room swap listings."
+    },
+    "/roomSwaps/{swapId}/private/room": {
+      "schema": { "$ref": "#/entities/RoomPrivateDetail" },
+      "description": "Private room number revealed only after confirmed swap."
+    },
+    "/swapProposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/SwapProposal" },
+      "description": "Two-step room swap proposals between students."
+    },
+    "/lostFound/{itemId}": {
+      "schema": { "$ref": "#/entities/LostFoundItem" },
+      "description": "Campus lost and found item posts."
+    },
+    "/lostFound/{itemId}/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/LostFoundClaim" },
+      "description": "Verification claims submitted for a lost or found item."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Per-user in-app notifications and Action Needed alerts."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ContentReport" },
+      "description": "Moderation reports queue."
+    },
+    "/verificationRequests/{userId}": {
+      "schema": { "$ref": "#/entities/VerificationRequest" },
+      "description": "Student T2 verification queue reviewed by college admins."
+    },
+    "/busRoutes/{routeId}": {
+      "schema": { "$ref": "#/entities/BusRoute" },
+      "description": "Crowdsourced live campus shuttle route tracker."
+    },
+    "/users/{userId}/public/profile": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public profile metadata without PII."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private user PII isolated from public reads."
+    },
+    "/users/{userId}/bookmarks/{postId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Private saved posts for a student."
+    },
+    "/users/{userId}/blockedUsers/{blockedUid}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Users blocked by this student from sending chat requests or messages."
+    },
+    "/users/{userId}/placementProgress/{questionId}": {
+      "schema": { "$ref": "#/entities/PlacementProgress" },
+      "description": "Private practiced and bookmarked placement prep state per student."
+    },
+    "/placementQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/PlacementQuestion" },
+      "description": "Branch-categorized placement preparation question bank."
+    },
+    "/campusDirectory/{userId}": {
+      "schema": { "$ref": "#/entities/CampusDirectoryEntry" },
+      "description": "Zero-PII directory of campus members available for direct messaging."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Direct messaging thread with pending/accepted/blocked consent state."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time direct messages within an accepted chat thread."
+    }
+  }
+}

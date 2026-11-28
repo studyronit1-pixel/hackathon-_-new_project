@@ -1,0 +1,6 @@
+{
+  "name": "CampusQuad",
+  "description": "A Reddit-style college forum for general campus problems, live bus schedule updates, anonymous discussions, buy and sell offers, and shared academic study materials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

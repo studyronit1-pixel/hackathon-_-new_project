@@ -1,0 +1,103 @@
+/**
+ * CampusHub Security Rules Specification & Verification Matrix
+ * Documents the Dirty Dozen adversarial checks against firestore.rules.
+ */
+
+export const DIRTY_DOZEN_TEST_CASES = [
+  {
+    id: 'DD-01',
+    name: 'Unauthenticated Post Creation',
+    path: 'posts/p1',
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+    reason: 'isSignedIn() && isVerified() required for all writes',
+  },
+  {
+    id: 'DD-02',
+    name: 'Author Spoofing on Post',
+    path: 'posts/p2',
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+    reason: 'incoming().authorId must equal request.auth.uid',
+  },
+  {
+    id: 'DD-03',
+    name: 'Shadow Field Injection',
+    path: 'posts/p3',
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+    reason: 'isValidPost() enforces strict keys().hasOnly(...) and blocks ghost fields',
+  },
+  {
+    id: 'DD-04',
+    name: 'Unverified Admin Spoof',
+    path: 'verificationRequests/u1',
+    operation: 'update',
+    expected: 'PERMISSION_DENIED',
+    reason: 'isAdmin() requires request.auth.token.email_verified == true',
+  },
+  {
+    id: 'DD-05',
+    name: 'Vote Score Farming',
+    path: 'posts/p1',
+    operation: 'update',
+    expected: 'PERMISSION_DENIED',
+    reason: 'Exact vote delta verified atomically via getAfter(/votes/{uid})',
+  },
+  {
+    id: 'DD-06',
+    name: 'Marketplace Offer Bypass on Reserved Item',
+    path: 'posts/p1/offers/o1',
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+    reason: 'Parent post must have category == "marketplace" and status == "open"',
+  },
+  {
+    id: 'DD-07',
+    name: 'Room Number Scraping',
+    path: 'roomSwaps/swap1/private/room',
+    operation: 'get',
+    expected: 'PERMISSION_DENIED',
+    reason: 'Room number isolated to ownerId, revealedToUid, or verified admin',
+  },
+  {
+    id: 'DD-08',
+    name: 'Premature Room Reveal Hijack',
+    path: 'roomSwaps/swap1/private/room',
+    operation: 'update',
+    expected: 'PERMISSION_DENIED',
+    reason: 'Counterpart reveal requires accepted_by_owner proposal and awaiting_hostel state',
+  },
+  {
+    id: 'DD-09',
+    name: 'Unauthorized Hostel Approval',
+    path: 'swapProposals/prop1',
+    operation: 'update',
+    expected: 'PERMISSION_DENIED',
+    reason: 'Only verified admin can transition swapProposal status to completed',
+  },
+  {
+    id: 'DD-10',
+    name: 'Lost & Found Claim Hijack',
+    path: 'lostFound/lf1/claims/c1',
+    operation: 'update',
+    expected: 'PERMISSION_DENIED',
+    reason: 'Only itemAuthorId or admin can approve or update claim status',
+  },
+  {
+    id: 'DD-11',
+    name: 'Notification Snooping',
+    path: 'notifications',
+    operation: 'list',
+    expected: 'PERMISSION_DENIED',
+    reason: 'allow list requires resource.data.recipientId == request.auth.uid',
+  },
+  {
+    id: 'DD-12',
+    name: 'Self-Assigned T2 Verification',
+    path: 'users/attacker-uid/public/profile',
+    operation: 'update',
+    expected: 'PERMISSION_DENIED',
+    reason: 'Non-admin profile updates cannot escalate verificationTier, karma, or trustScore',
+  },
+] as const;
